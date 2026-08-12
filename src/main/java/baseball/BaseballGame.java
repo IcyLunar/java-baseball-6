@@ -1,23 +1,33 @@
 package baseball;
 
-public class BaseballGame implements Game{
+public class BaseballGame implements Game {
     private final BaseballGameNumbers answer;
     private boolean isGameEnd = false;
 
-    public BaseballGame() {
-        NumberGenerator baseballGameNumberGenerator = new BaseballGameNumberGenerator();
-        answer = new BaseballGameNumbers(baseballGameNumberGenerator);
+    public BaseballGame(BaseballGameNumbers baseballGameNumbers) {
+        answer = baseballGameNumbers;
     }
+
+    private record BaseballGameResult(int strike, int ball){};
 
     @Override
     public String interaction(String string) {
-        BaseballGameNumbers parsed = BaseballGameNumbers.parse(string);
+        BaseballGameNumbers guessNumbers = BaseballGameNumbers.parse(string);
+        BaseballGameResult guessResult = getGuessResult(guessNumbers);
 
+        if (guessResult.strike() == 3) {
+            isGameEnd = true;
+        }
+
+        return buildInteractiveOutput(guessResult.strike, guessResult.ball);
+    }
+
+    private BaseballGameResult getGuessResult(BaseballGameNumbers guessNumbers) {
         int strike = 0;
         int ball = 0;
         for (int i=0; i<BaseballGameNumbers.NUMBER_SIZE; i++) {
             for (int j=0; j<BaseballGameNumbers.NUMBER_SIZE; j++) {
-                if (parsed.get(i) != answer.get(j)) {
+                if (guessNumbers.get(i) != answer.get(j)) {
                     continue;
                 }
                 if (i == j) {
@@ -27,15 +37,10 @@ public class BaseballGame implements Game{
                 ball++;
             }
         }
-
-        if (strike == 3) {
-            isGameEnd = true;
-        }
-
-        return buildInteractiveOutput(strike, ball);
+        return new BaseballGameResult(strike, ball);
     }
 
-    public String buildInteractiveOutput(int strike, int ball) {
+    private static String buildInteractiveOutput(int strike, int ball) {
         if (strike == 0 && ball == 0) {
             return "낫싱";
         }
