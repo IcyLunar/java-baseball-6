@@ -1,0 +1,32 @@
+package view;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import camp.nextstep.edu.missionutils.Console;
+import entity.Command;
+import entity.Numbers;
+
+public class InputView {
+	// 수를 입력받아 Numbers 형태로 반환한다.
+	public Numbers readNumber() {
+		String input = Console.readLine();
+		return new Numbers(toDigits(input));
+	}
+	// 명령을 입력받아 반환한다.
+	public Command readCommand() {
+		String input = Console.readLine();
+		return Command.strToCmd(input);
+	}
+	// 입력받은 String을 List<Integer>로 변환하여 반환한다.
+	private List<Integer> toDigits(String input) {
+		List<Integer> digits = new ArrayList<>();
+		for(char c: input.toCharArray()) {
+			if(!Character.isDigit(c)) {
+				throw new IllegalArgumentException("숫자만 입력 가능합니다.");
+			}
+			digits.add(Character.getNumericValue(c));
+		}
+		return digits;
+	}
+}
