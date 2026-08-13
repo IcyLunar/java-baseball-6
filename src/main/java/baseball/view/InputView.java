@@ -1,11 +1,11 @@
-package view;
+package baseball.view;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import camp.nextstep.edu.missionutils.Console;
-import entity.Command;
-import entity.Numbers;
+import baseball.entity.Command;
+import baseball.entity.Numbers;
 
 public class InputView {
 	// 수를 입력받아 Numbers 형태로 반환한다.

@@ -1,4 +1,4 @@
-package entity;
+package baseball.entity;
 
 public enum Command {
 	RESTART("1"),	// 재시작

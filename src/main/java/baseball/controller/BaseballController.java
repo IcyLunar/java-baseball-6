@@ -1,10 +1,10 @@
-package controller;
+package baseball.controller;
 
-import entity.Computer;
-import entity.Numbers;
-import entity.Result;
-import view.InputView;
-import view.OutputView;
+import baseball.entity.Computer;
+import baseball.entity.Numbers;
+import baseball.entity.Result;
+import baseball.view.InputView;
+import baseball.view.OutputView;
 
 public class BaseballController {
 	

@@ -1,4 +1,4 @@
-package entity;
+package baseball.entity;
 
 public class Result {
 	
