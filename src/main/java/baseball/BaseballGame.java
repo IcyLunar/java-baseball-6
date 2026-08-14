@@ -1,6 +1,6 @@
 package baseball;
 
-public class BaseballGame implements Game {
+public class BaseballGame {
     private final BaseballGameNumbers answer;
     private boolean isGameEnd = false;
 
@@ -10,10 +10,8 @@ public class BaseballGame implements Game {
 
     private record BaseballGameResult(int strike, int ball){};
 
-    @Override
-    public String interaction(String string) {
-        BaseballGameNumbers guessNumbers = BaseballGameNumbers.parse(string);
-        BaseballGameResult guessResult = getGuessResult(guessNumbers);
+    public String interaction(BaseballGameNumbers guessNumber) {
+        BaseballGameResult guessResult = getGuessResult(guessNumber);
 
         if (guessResult.strike() == 3) {
             isGameEnd = true;
@@ -54,7 +52,6 @@ public class BaseballGame implements Game {
         return stringBuilder.toString();
     }
 
-    @Override
     public boolean isGameEnd() {
         return isGameEnd;
     }

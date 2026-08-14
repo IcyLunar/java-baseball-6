@@ -26,7 +26,8 @@ public class BaseballGameController {
     private void guessBaseballNumber(BaseballGame baseballGame) {
         ui.print("숫자를 입력해주세요 : ");
         String input = ui.input();
-        String result = baseballGame.interaction(input);
+        BaseballGameNumbers guessNumbers = BaseballGameNumbers.parse(input);
+        String result = baseballGame.interaction(guessNumbers);
         ui.print(result);
     }
 
