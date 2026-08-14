@@ -6,8 +6,8 @@ import java.util.stream.Collectors;
 public class BaseballGameNumbers {
     public final static int NUMBERS_SIZE = 3;
 
-    private final static int MIN_OF_NUMBER = 1;
-    private final static int MAX_OF_NUMBER = 9;
+    public final static int MIN_OF_NUMBER = 1;
+    public final static int MAX_OF_NUMBER = 9;
 
     private final int[] numbers;
 

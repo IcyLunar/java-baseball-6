@@ -11,7 +11,8 @@ public class RandomBaseballGameNumbersGenerator {
         // 어차피 랜덤 생성이기에 일반 HashSet으로 바꾸는 것도 고려해볼 것.
         Set<Integer> set = new LinkedHashSet<>();
         while (set.size() < BaseballGameNumbers.NUMBERS_SIZE) {
-            int newNumber = Randoms.pickNumberInRange(1, 9);
+            int newNumber = Randoms.pickNumberInRange(
+                    BaseballGameNumbers.MIN_OF_NUMBER, BaseballGameNumbers.MAX_OF_NUMBER);
             set.add(newNumber);
         }
         int[] ints = set2intArray(set);
