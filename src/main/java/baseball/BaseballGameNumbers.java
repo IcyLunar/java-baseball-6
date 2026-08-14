@@ -15,10 +15,6 @@ public class BaseballGameNumbers {
         this.numbers = Arrays.copyOf(numbers, NUMBER_SIZE);
     }
 
-    public int get(int index) {
-        return numbers[index];
-    }
-
     private static void validateLength(int[] numbers) {
         if (numbers.length == NUMBER_SIZE) return;
         throw new IllegalArgumentException("numbers 길이는 3이어야 합니다.");

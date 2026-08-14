@@ -2,10 +2,8 @@ package baseball;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.stream.IntStream;
 
 public class RandomBaseballGameNumbersGenerator {
     public static BaseballGameNumbers generate() {
