@@ -6,12 +6,16 @@ import java.util.stream.Collectors;
 public class BaseballGameNumbers {
     public final static int NUMBERS_SIZE = 3;
 
+    private final static int MIN_OF_NUMBER = 1;
+    private final static int MAX_OF_NUMBER = 9;
+
     private final int[] numbers;
 
     public BaseballGameNumbers(int[] numbers) {
         Objects.requireNonNull(numbers, "numbers는 null일 수 없습니다");
         validateLength(numbers);
         validateUnique(numbers);
+        validateEachRange(numbers);
         this.numbers = Arrays.copyOf(numbers, NUMBERS_SIZE);
     }
 
@@ -24,6 +28,18 @@ public class BaseballGameNumbers {
         Set<Integer> set = Arrays.stream(numbers).boxed().collect(Collectors.toSet());
         if (set.size() != NUMBERS_SIZE) {
             throw new IllegalArgumentException("numbers는 unique 해야 합니다.");
+        }
+    }
+
+    private static void validateEachRange(int[] numbers) {
+        for (int i=0; i<NUMBERS_SIZE; i++) {
+            validateRange(numbers[i]);
+        }
+    }
+
+    private static void validateRange(int number) {
+        if (number < MIN_OF_NUMBER || number > MAX_OF_NUMBER) {
+            throw new IllegalArgumentException("각 자리의 수는 " + MIN_OF_NUMBER + "~" + MAX_OF_NUMBER + "까지의 수만 입력 가능합니다.");
         }
     }
 
