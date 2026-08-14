@@ -15,19 +15,28 @@ public class Numbers {
 		this.digits = new ArrayList<>(digits);
 	}
 	
-	// digits가 유효한 List인지 검증합니다.
+	// digits가 유효한 수인지 검증합니다.
 	private void validate(List<Integer> digits) {
-		// SIZE가 동일한가
+		validateSize(digits);
+		validateRange(digits);
+		validateDistinct(digits);
+	}
+	// 수의 크기 검사
+	private void validateSize(List<Integer> digits) {
 		if(digits.size() != SIZE) {
 			throw new IllegalArgumentException(SIZE + "자리의 수만 입력 가능합니다.");
 		}
-		// 각 자릿수는 MIN~MAX 범위내의 수인가
+	}
+	// 각 자릿수의 범위 검사
+	private void validateRange(List<Integer> digits) {
 		for(int digit : digits) {
 			if(digit < MIN || digit > MAX) {
 				throw new IllegalArgumentException("각 자리의 수는 " + MIN + "~" + MAX + "까지의 수만 입력 가능합니다.");
 			}
 		}
-		// 각 자릿수는 중복되지 않았는가
+	}
+	// 각 자릿수의 중복여부 검사
+	private void validateDistinct(List<Integer> digits) {
 		if(digits.stream().distinct().count() != digits.size()) {
 			throw new IllegalArgumentException("중복 되는 수는 입력이 불가합니다.");
 		}
