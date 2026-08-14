@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class BaseballGameNumbers {
-    public final static int NUMBER_SIZE = 3;
+    public final static int NUMBERS_SIZE = 3;
 
     private final int[] numbers;
 
@@ -12,17 +12,17 @@ public class BaseballGameNumbers {
         Objects.requireNonNull(numbers, "numbers는 null일 수 없습니다");
         validateLength(numbers);
         validateUnique(numbers);
-        this.numbers = Arrays.copyOf(numbers, NUMBER_SIZE);
+        this.numbers = Arrays.copyOf(numbers, NUMBERS_SIZE);
     }
 
     private static void validateLength(int[] numbers) {
-        if (numbers.length == NUMBER_SIZE) return;
+        if (numbers.length == NUMBERS_SIZE) return;
         throw new IllegalArgumentException("numbers 길이는 3이어야 합니다.");
     }
 
     private static void validateUnique(int[] numbers) {
         Set<Integer> set = Arrays.stream(numbers).boxed().collect(Collectors.toSet());
-        if (set.size() != NUMBER_SIZE) {
+        if (set.size() != NUMBERS_SIZE) {
             throw new IllegalArgumentException("numbers는 unique 해야 합니다.");
         }
     }
@@ -33,8 +33,8 @@ public class BaseballGameNumbers {
 
         // 이것도 분리를 해야할까?
         // 검증 후 실 로직
-        int[] temp = new int[NUMBER_SIZE];
-        for (int i = 0; i < NUMBER_SIZE; i++) {
+        int[] temp = new int[NUMBERS_SIZE];
+        for (int i = 0; i < NUMBERS_SIZE; i++) {
             char ch = string.charAt(i);
             if (!Character.isDigit(ch)) {
                 throw new IllegalArgumentException("올바른 형식의 string을 입력해주세요.");
@@ -46,13 +46,13 @@ public class BaseballGameNumbers {
     }
 
     private static void validateLengthForParse(String string) {
-        if (string.length() == NUMBER_SIZE) return;
+        if (string.length() == NUMBERS_SIZE) return;
         throw new IllegalArgumentException("올바른 형식의 string을 입력해주세요: " + string);
     }
 
     public int calculateStrike(BaseballGameNumbers guessNumber) {
         int strike = 0;
-        for (int i = 0; i < NUMBER_SIZE; i++) {
+        for (int i = 0; i < NUMBERS_SIZE; i++) {
             strike += strikeCondition(this.numbers[i], guessNumber.numbers[i]) ? 1 : 0;
         }
         return strike;
@@ -64,7 +64,7 @@ public class BaseballGameNumbers {
 
     public int calculateBall(BaseballGameNumbers guessNumber) {
         int ball = 0;
-        for (int i = 0; i < NUMBER_SIZE; i++) {
+        for (int i = 0; i < NUMBERS_SIZE; i++) {
             ball += ballCondition(this.numbers[i], guessNumber.numbers[i]) ? 1 : 0;
         }
         return ball;

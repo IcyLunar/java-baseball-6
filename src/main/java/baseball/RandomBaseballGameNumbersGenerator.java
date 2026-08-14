@@ -10,7 +10,7 @@ public class RandomBaseballGameNumbersGenerator {
         // 삽입순서를 유지하기 위해 LinkedHashSet 사용
         // 어차피 랜덤 생성이기에 일반 HashSet으로 바꾸는 것도 고려해볼 것.
         Set<Integer> set = new LinkedHashSet<>();
-        while (set.size() < BaseballGameNumbers.NUMBER_SIZE) {
+        while (set.size() < BaseballGameNumbers.NUMBERS_SIZE) {
             int newNumber = Randoms.pickNumberInRange(1, 9);
             set.add(newNumber);
         }
