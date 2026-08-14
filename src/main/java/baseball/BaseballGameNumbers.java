@@ -1,9 +1,7 @@
 package baseball;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class BaseballGameNumbers {
     public final static int NUMBER_SIZE = 3;
@@ -27,12 +25,9 @@ public class BaseballGameNumbers {
     }
 
     private static void validateUnique(int[] numbers) {
-        Set<Integer> set = new HashSet<>();
-        for (int number : numbers) {
-            if (set.contains(number)) {
-                throw new IllegalArgumentException("numbers 값들은 유니크 해야합니다.");
-            }
-            set.add(number);
+        Set<Integer> set = Arrays.stream(numbers).boxed().collect(Collectors.toSet());
+        if (set.size() != NUMBER_SIZE) {
+            throw new IllegalArgumentException("numbers는 unique 해야 합니다.");
         }
     }
 
