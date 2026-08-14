@@ -38,7 +38,7 @@ public class BaseballGameNumbers {
         // 이것도 분리를 해야할까?
         // 검증 후 실 로직
         int[] temp = new int[NUMBER_SIZE];
-        for (int i=0; i<NUMBER_SIZE; i++) {
+        for (int i = 0; i < NUMBER_SIZE; i++) {
             char ch = string.charAt(i);
             if (!Character.isDigit(ch)) {
                 throw new IllegalArgumentException("올바른 형식의 string을 입력해주세요.");
@@ -52,5 +52,34 @@ public class BaseballGameNumbers {
     private static void validateLengthForParse(String string) {
         if (string.length() == NUMBER_SIZE) return;
         throw new IllegalArgumentException("올바른 형식의 string을 입력해주세요: " + string);
+    }
+
+    public int calculateStrike(BaseballGameNumbers guessNumber) {
+        int strike = 0;
+        for (int i = 0; i < NUMBER_SIZE; i++) {
+            strike += strikeCondition(this.numbers[i], guessNumber.numbers[i]) ? 1 : 0;
+        }
+        return strike;
+    }
+
+    private boolean strikeCondition(int answerNumber, int guessNumber) {
+        return answerNumber == guessNumber;
+    }
+
+    public int calculateBall(BaseballGameNumbers guessNumber) {
+        int ball = 0;
+        for (int i = 0; i < NUMBER_SIZE; i++) {
+            ball += ballCondition(this.numbers[i], guessNumber.numbers[i]) ? 1 : 0;
+        }
+        return ball;
+    }
+
+    private boolean ballCondition(int answerNumber, int guessNumber) {
+        if (answerNumber == guessNumber) {
+            return false;
+        }
+
+        int[] filteredArray = Arrays.stream(numbers).filter(v -> v == guessNumber).toArray();
+        return filteredArray.length == 1;
     }
 }
