@@ -1,9 +1,6 @@
 package baseball.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import camp.nextstep.edu.missionutils.Randoms;
+import baseball.util.NumbersGenerater;
 
 public class Computer {
 	 
@@ -14,14 +11,7 @@ public class Computer {
 	}
 	// 정답 숫자를 생성한다.
 	public static Computer initiate() {
-		List<Integer> digits = new ArrayList<>();
-		while (digits.size() < Numbers.SIZE) {
-		    int randomNumber = Randoms.pickNumberInRange(Numbers.MIN, Numbers.MAX);
-		    if (!digits.contains(randomNumber)) {
-		        digits.add(randomNumber);
-		    }
-		}
-		return new Computer(new Numbers(digits));
+		return new Computer(NumbersGenerater.generate());
 	}
 	// 사용자가 입력한 숫자와 정답 숫자를 비교하여 결과를 반환한다.
 	public Result judge(Numbers player) {
