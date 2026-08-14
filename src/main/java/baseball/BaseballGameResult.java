@@ -3,24 +3,18 @@ package baseball;
 public class BaseballGameResult {
     private final int strike;
     private final int ball;
-    private final String resultMessage;
 
     public BaseballGameResult(int strike, int ball) {
         this.strike = strike;
         this.ball = ball;
-
-        resultMessage = generateResultMessage(this.strike, this.ball);
     }
 
     public boolean isThreeStrike() {
         return this.strike == 3;
     }
 
-    public String getResultMessage() {
-        return this.resultMessage;
-    }
 
-    private static String generateResultMessage(int strike, int ball) {
+    public String generateResultMessage() {
         if (strike == 0 && ball == 0) {
             return "낫싱";
         }

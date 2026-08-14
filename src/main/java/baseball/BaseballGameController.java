@@ -28,7 +28,7 @@ public class BaseballGameController {
         String input = ui.input();
         BaseballGameNumbers guessNumbers = BaseballGameNumbers.parse(input);
         BaseballGameResult gameResult = baseballGame.play(guessNumbers);
-        ui.print(gameResult.getResultMessage());
+        ui.print(gameResult.generateResultMessage());
     }
 
     private boolean restartByUserInput() {
