@@ -8,16 +8,14 @@ public class BaseballGame {
         answer = baseballGameNumbers;
     }
 
-    private record BaseballGameResult(int strike, int ball){};
-
-    public String interaction(BaseballGameNumbers guessNumber) {
+    public BaseballGameResult play(BaseballGameNumbers guessNumber) {
         BaseballGameResult guessResult = getGuessResult(guessNumber);
 
-        if (guessResult.strike() == 3) {
+        if (guessResult.isThreeStrike()) {
             isGameEnd = true;
         }
 
-        return buildInteractiveOutput(guessResult.strike, guessResult.ball);
+        return guessResult;
     }
 
     private BaseballGameResult getGuessResult(BaseballGameNumbers guessNumbers) {
@@ -36,20 +34,6 @@ public class BaseballGame {
             }
         }
         return new BaseballGameResult(strike, ball);
-    }
-
-    private static String buildInteractiveOutput(int strike, int ball) {
-        if (strike == 0 && ball == 0) {
-            return "낫싱";
-        }
-        StringBuilder stringBuilder = new StringBuilder();
-        if (ball > 0) {
-            stringBuilder.append(ball).append("볼 ");
-        }
-        if (strike > 0) {
-            stringBuilder.append(strike).append("스트라이크");
-        }
-        return stringBuilder.toString();
     }
 
     public boolean isGameEnd() {
