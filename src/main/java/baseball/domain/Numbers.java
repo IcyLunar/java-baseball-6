@@ -1,4 +1,4 @@
-package baseball.entity;
+package baseball.domain;
 
 import java.util.ArrayList;
 import java.util.List;

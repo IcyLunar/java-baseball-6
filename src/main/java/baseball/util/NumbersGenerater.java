@@ -3,7 +3,7 @@ package baseball.util;
 import java.util.ArrayList;
 import java.util.List;
 
-import baseball.entity.Numbers;
+import baseball.domain.Numbers;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class NumbersGenerater {

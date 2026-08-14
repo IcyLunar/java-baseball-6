@@ -3,9 +3,9 @@ package baseball.view;
 import java.util.ArrayList;
 import java.util.List;
 
+import baseball.domain.Command;
+import baseball.domain.Numbers;
 import camp.nextstep.edu.missionutils.Console;
-import baseball.entity.Command;
-import baseball.entity.Numbers;
 
 public class InputView {
 	// 수를 입력받아 Numbers 형태로 반환한다.

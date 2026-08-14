@@ -1,6 +1,6 @@
 package baseball.view;
 
-import baseball.entity.Result;
+import baseball.domain.Result;
 
 public class OutputView {
 	public void printStartGame() {

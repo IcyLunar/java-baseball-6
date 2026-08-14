@@ -1,8 +1,8 @@
 package baseball.controller;
 
-import baseball.entity.Computer;
-import baseball.entity.Numbers;
-import baseball.entity.Result;
+import baseball.domain.Computer;
+import baseball.domain.Numbers;
+import baseball.domain.Result;
 import baseball.view.InputView;
 import baseball.view.OutputView;
 
