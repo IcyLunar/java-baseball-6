@@ -15,8 +15,8 @@ public class Computer {
 	// 정답 숫자를 생성한다.
 	public static Computer initiate() {
 		List<Integer> digits = new ArrayList<>();
-		while (digits.size() < 3) {
-		    int randomNumber = Randoms.pickNumberInRange(1, 9);
+		while (digits.size() < Numbers.SIZE) {
+		    int randomNumber = Randoms.pickNumberInRange(Numbers.MIN, Numbers.MAX);
 		    if (!digits.contains(randomNumber)) {
 		        digits.add(randomNumber);
 		    }
