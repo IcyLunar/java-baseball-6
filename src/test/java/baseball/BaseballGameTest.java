@@ -7,11 +7,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ComputerTest {
+class BaseballGameTest {
     @Test
     @DisplayName("올바른 guess 결과가 나오는지")
     void guessTest() {
-        Computer computer = new Computer(List.of(1, 2, 3));
+        BaseballGame computer = new BaseballGame(List.of(1, 2, 3));
         assertEquals(
                 "3스트라이크",
                 computer.guess(List.of(1, 2, 3)).toString()

@@ -3,13 +3,11 @@ package baseball;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 
-class Computer {
+class BaseballGame {
     private final List<Integer> answer;
-    Computer() {
+    BaseballGame() {
         answer = new ArrayList<>();
 
         while (answer.size() < 3) {
@@ -20,11 +18,11 @@ class Computer {
         }
     }
 
-    Computer(List<Integer> answer) {
+    BaseballGame(List<Integer> answer) {
         this.answer = answer;
     }
 
-    GuessResult guess(List<Integer> guessNumber) {
+    BaseballCompareResult guess(List<Integer> guessNumber) {
         int strike = 0;
         int ball = 0;
         for (int i = 0; i<answer.size(); i++) {
@@ -38,6 +36,6 @@ class Computer {
             }
         }
 
-        return new GuessResult(strike, ball);
+        return new BaseballCompareResult(strike, ball);
     }
 }

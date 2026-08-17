@@ -1,10 +1,10 @@
 package baseball;
 
-class GuessResult {
+class BaseballCompareResult {
     private final int strike;
     private final int ball;
 
-    GuessResult(int strike, int ball) {
+    BaseballCompareResult(int strike, int ball) {
         this.strike = strike;
         this.ball = ball;
     }
