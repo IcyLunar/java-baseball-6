@@ -16,17 +16,21 @@ public class InputView {
 	// 명령을 입력받아 반환한다.
 	public Command readCommand() {
 		String input = Console.readLine();
-		return Command.strToCmd(input);
+		return Command.from(input);
 	}
 	// 입력받은 String을 List<Integer>로 변환하여 반환한다.
 	private List<Integer> toDigits(String input) {
 		List<Integer> digits = new ArrayList<>();
 		for(char c: input.toCharArray()) {
-			if(!Character.isDigit(c)) {
-				throw new IllegalArgumentException("숫자만 입력 가능합니다.");
-			}
-			digits.add(Character.getNumericValue(c));
+			digits.add(toDigit(c));
 		}
 		return digits;
+	}
+	// 문자 하나를 숫자로 변환한다.
+	private int toDigit(char c) {
+		if(!Character.isDigit(c)) {
+			throw new IllegalArgumentException("숫자만 입력 가능합니다.");
+		}
+		return Character.getNumericValue(c);
 	}
 }

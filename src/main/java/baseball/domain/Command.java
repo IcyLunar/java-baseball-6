@@ -10,10 +10,10 @@ public enum Command {
 		this.value = value;
 	}
 	// 입력된 String값을 검증하고 해당하는 Command를 반환한다.
-	public static Command strToCmd(String input) {
-		for(Command cmd : values()) {
-			if(cmd.value.equals(input)) {
-				return cmd;
+	public static Command from(String input) {
+		for(Command command : values()) {
+			if(command.value.equals(input)) {
+				return command;
 			}
 		}
 		throw new IllegalArgumentException("1 또는 2만 입력할 수 있습니다.");
