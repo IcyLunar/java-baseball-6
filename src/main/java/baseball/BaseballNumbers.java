@@ -3,6 +3,7 @@ package baseball;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.*;
+import java.util.stream.IntStream;
 
 class BaseballNumbers {
     private static final char MIN_ASCII = '1';
@@ -23,18 +24,9 @@ class BaseballNumbers {
     }
 
     BaseballCompareResult compare(BaseballNumbers guessNumber) {
-        int strike = 0;
-        int ball = 0;
-        for (int i = 0; i < SIZE; i++) {
-            if (this.numbers.get(i).equals(guessNumber.numbers.get(i))) {
-                strike += 1;
-                continue;
-            }
-
-            if (this.numbers.contains(guessNumber.numbers.get(i))) {
-                ball += 1;
-            }
-        }
+        int strike = countStrikes(guessNumber);
+        int matchedNumbers = countMatchedNumbers(guessNumber);
+        int ball = matchedNumbers - strike;
 
         return new BaseballCompareResult(strike, ball);
     }
@@ -117,5 +109,17 @@ class BaseballNumbers {
                     String.format("숫자의 범위는 %d ~ %d 입니다.", MIN, MAX)
             );
         }
+    }
+
+    private int countMatchedNumbers(BaseballNumbers guessNumber) {
+        return (int) numbers.stream()
+                .filter(guessNumber.numbers::contains)
+                .count();
+    }
+
+    private int countStrikes(BaseballNumbers guessNumber) {
+        return (int) IntStream.range(0, SIZE)
+                .filter(i -> numbers.get(i).equals(guessNumber.numbers.get(i)))
+                .count();
     }
 }
