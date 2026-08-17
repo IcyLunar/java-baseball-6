@@ -2,9 +2,12 @@ package baseball;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -115,6 +118,35 @@ class BaseballNumbersTest {
         assertThrowsExactly(
                 IllegalArgumentException.class,
                 () -> new BaseballNumbers(Arrays.asList(1, 2, null))
+        );
+    }
+
+    @Test
+    @DisplayName("올바른 문자열을 이용한 파싱")
+    void parseWithValidString() {
+        assertEquals(new BaseballNumbers(List.of(1, 2, 3)), BaseballNumbers.parse("123"));
+        assertEquals(new BaseballNumbers(List.of(9, 7, 3)), BaseballNumbers.parse("973"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("invalidStringForParse")
+    @DisplayName("올바르지 않은 문자열을 이용한 파싱 시도")
+    void parseWithInvalidString(String string) {
+        assertThrowsExactly(
+                IllegalArgumentException.class,
+                () -> BaseballNumbers.parse(string)
+        );
+    }
+
+    static Stream<String> invalidStringForParse() {
+        return Stream.of(
+                "1234",
+                "14",
+                "12a",
+                "abc",
+                "637858",
+                "11",
+                "①23"
         );
     }
 }

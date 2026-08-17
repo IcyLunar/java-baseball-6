@@ -5,8 +5,12 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.*;
 
 class BaseballNumbers {
-    static final int MIN = 1;
-    static final int MAX = 9;
+    private static final char MIN_ASCII = '1';
+    private static final char MAX_ASCII = '9';
+    private static final char ZERO_ASCII = '0';
+
+    static final int MIN = MIN_ASCII - ZERO_ASCII;
+    static final int MAX = MAX_ASCII - ZERO_ASCII;
     static final int SIZE = 3;
 
     private final List<Integer> numbers;
@@ -44,6 +48,43 @@ class BaseballNumbers {
         return new BaseballNumbers(new ArrayList<>(numbersSet));
     }
 
+    static BaseballNumbers parse(String string) {
+        Objects.requireNonNull(string);
+
+        validateLength(string);
+        validateEachCharacter(string);
+
+        List<Integer> parsedList = string.chars().mapToObj((chr) -> chr - ZERO_ASCII).toList();
+        return new BaseballNumbers(parsedList);
+    }
+
+    private static void validateEachCharacter(String string) {
+        if (string.chars().anyMatch((chr) -> chr < MIN_ASCII || chr > MAX_ASCII)) {
+            throw new IllegalArgumentException(
+                    String.format("각 문자는 %d~%d사이의 숫자를 나타내는 문자여야 합니다.", MIN, MAX)
+            );
+        }
+    }
+
+    private static void validateLength(String string) {
+        if (string.length() != SIZE) {
+            throw new IllegalArgumentException(
+                    String.format("파싱된 문자열의 길이는 %d이어야합니다. 현재: %d", SIZE, string.length())
+            );
+        }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        BaseballNumbers that = (BaseballNumbers) o;
+        return Objects.equals(numbers, that.numbers);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
+    }
 
     private void validateNumbers(List<Integer> numbers) {
         validateNotNullElement(numbers);
