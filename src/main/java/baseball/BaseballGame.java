@@ -6,36 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 class BaseballGame {
-    private final List<Integer> answer;
-    BaseballGame() {
-        answer = new ArrayList<>();
-
-        while (answer.size() < 3) {
-            int randomNumber = Randoms.pickNumberInRange(1, 9);
-            if (answer.contains(randomNumber)) continue;
-
-            answer.add(randomNumber);
-        }
+    private final BaseballNumbers answer;
+    BaseballGame(BaseballNumbers baseballNumbers) {
+         this.answer = baseballNumbers;
     }
 
-    BaseballGame(List<Integer> answer) {
-        this.answer = answer;
-    }
-
-    BaseballCompareResult guess(List<Integer> guessNumber) {
-        int strike = 0;
-        int ball = 0;
-        for (int i = 0; i<answer.size(); i++) {
-            if (answer.get(i).equals(guessNumber.get(i))) {
-                strike += 1;
-                continue;
-            }
-
-            if (answer.contains(guessNumber.get(i))) {
-                ball += 1;
-            }
-        }
-
-        return new BaseballCompareResult(strike, ball);
+    BaseballCompareResult judge(BaseballNumbers guessNumber) {
+        return answer.compare(guessNumber);
     }
 }
