@@ -1,17 +1,22 @@
 package baseball;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
-import java.util.ArrayList;
-import java.util.List;
-
 class BaseballGame {
+    private boolean isGameEnd = false;
+
     private final BaseballNumbers answer;
     BaseballGame(BaseballNumbers baseballNumbers) {
          this.answer = baseballNumbers;
     }
 
     BaseballCompareResult judge(BaseballNumbers guessNumber) {
-        return answer.compare(guessNumber);
+        BaseballCompareResult compare = answer.compare(guessNumber);
+        if (compare.isGameEndResult()) {
+            isGameEnd = true;
+        }
+        return compare;
+    }
+
+    public boolean isGameEnd() {
+        return this.isGameEnd;
     }
 }

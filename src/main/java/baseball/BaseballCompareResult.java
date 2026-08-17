@@ -29,4 +29,8 @@ class BaseballCompareResult {
 
         return stringBuilder.toString();
     }
+
+    public boolean isGameEndResult() {
+        return this.strike == BaseballNumbers.SIZE;
+    }
 }
